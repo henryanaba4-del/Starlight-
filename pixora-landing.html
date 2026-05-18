@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Light — Design That Moves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0D0D0D;
+    --cream: #F5F0E8;
+    --lime: #C8F135;
+    --coral: #FF5C3A;
+    --muted: #7A7468;
+    --card-bg: #FFFFFF;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.03em;
+  }
+  .logo span { color: var(--coral); }
+  nav a {
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.55rem 1.25rem;
+    border-radius: 100px;
+    font-weight: 400;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--coral) !important; transform: scale(1.03); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 8rem 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--lime);
+    color: var(--ink);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--coral);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--coral);
+  }
+  .hero p {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 460px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* WAITLIST FORM */
+  .waitlist-form {
+    display: flex;
+    gap: 0;
+    margin-top: 2.5rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 100px;
+    overflow: hidden;
+    background: white;
+    animation: fadeUp 0.7s 0.3s ease both;
+    max-width: 460px;
+  }
+  .waitlist-form input {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    background: transparent;
+    color: var(--ink);
+  }
+  .waitlist-form input::placeholder { color: #aaa; }
+  .waitlist-form button {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 0.9rem 1.75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    border-radius: 100px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .waitlist-form button:hover { background: var(--coral); }
+  .form-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .success-msg {
+    display: none;
+    background: var(--lime);
+    color: var(--ink);
+    padding: 0.9rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-top: 1rem;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-canvas {
+    background: var(--ink);
+    border-radius: 24px;
+    aspect-ratio: 1;
+    max-width: 480px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .canvas-circle {
+    width: 72%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--coral);
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    opacity: 0.9;
+  }
+  .canvas-circle2 {
+    width: 50%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--lime);
+    position: absolute;
+    bottom: -5%;
+    left: -5%;
+  }
+  .canvas-box {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+  }
+  .canvas-box p {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: white;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .canvas-tag {
+    display: inline-block;
+    background: white;
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    margin-top: 0.75rem;
+  }
+  .float-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+  .float-card.top-left {
+    top: -1rem;
+    left: -1.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    animation: float1 4s ease-in-out infinite;
+  }
+  .float-card.bottom-right {
+    bottom: 1rem;
+    right: -1.5rem;
+    animation: float2 4s 2s ease-in-out infinite;
+  }
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  .float-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .count-badge {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--ink);
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 6rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+  }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .service-card .tag-list {
+    margin-top: 1.25rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    background: var(--cream);
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    color: var(--muted);
+  }
+
+  /* HOW IT WORKS */
+  .how {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 6rem 2.5rem;
+  }
+  .how-inner { max-width: 1200px; margin: 0 auto; }
+  .how .section-label { color: var(--lime); }
+  .how .section-title { color: var(--cream); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .step {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 1.5rem;
+  }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.5rem;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .step h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--cream);
+  }
+  .step p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* SOCIAL PROOF */
+  .proof {
+    padding: 6rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .stat-box {
+    background: white;
+    border-radius: 20px;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+  }
+  .stat-box .num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.5rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-box .label {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .stat-box.accent { background: var(--coral); }
+  .stat-box.accent .num, .stat-box.accent .label { color: white; }
+
+  .proof-text .section-title { max-width: 100%; }
+  .proof-text p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    max-width: 420px;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: var(--lime);
+    padding: 6rem 2.5rem;
+    text-align: center;
+  }
+  .final-cta h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    max-width: 700px;
+    margin: 0 auto 1rem;
+  }
+  .final-cta p {
+    color: rgba(0,0,0,0.55);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .final-form {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: 100px;
+    overflow: hidden;
+    background: white;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .final-form input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none; outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    background: transparent;
+    color: var(--ink);
+  }
+  .final-form input::placeholder { color: #aaa; }
+  .final-form button {
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 1rem 1.75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border-radius: 100px;
+    transition: background 0.2s;
+  }
+  .final-form button:hover { background: var(--coral); }
+  .final-success {
+    display: none;
+    background: var(--ink);
+    color: white;
+    padding: 1rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    max-width: 440px;
+    margin: 1rem auto 0;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+  }
+  footer span { color: var(--lime); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.25rem 4rem; gap: 3rem; }
+    .hero-canvas { max-width: 100%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .proof { grid-template-columns: 1fr; }
+    .float-card.top-left { left: 0; }
+    .float-card.bottom-right { right: 0; }
+    .services, .proof { padding: 4rem 1.25rem; }
+    .how { padding: 4rem 1.25rem; }
+    .final-cta { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Star <span>Light</span></div>
+  <div style="display:flex;gap:2rem;align-items:center;">
+    <a href="#services">Services</a>
+    <a href="#how">Process</a>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Now accepting early access
+    </div>
+    <h1>Design that <em>moves</em> your brand forward.</h1>
+    <p>Flyers, logos, social media posts — crafted with intentional, bold aesthetics. No templates. No mediocrity. Pure creative firepower for businesses that want to stand out.</p>
+
+    <div class="waitlist-form" id="hero-form">
+      <input type="email" id="hero-email" placeholder="Enter your email address" />
+      <button onclick="joinWaitlist('hero')">Join Waitlist</button>
+    </div>
+    <div class="success-msg" id="hero-success">
+      🎉 You're on the list! We'll be in touch soon.
+    </div>
+    <p class="form-note">No spam. Just a heads-up when we open spots.</p>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-canvas">
+      <div class="canvas-circle"></div>
+      <div class="canvas-circle2"></div>
+      <div class="canvas-box">
+        <p>Your brand.<br>Elevated.</p>
+        <span class="canvas-tag">By Star Light</span>
+      </div>
+    </div>
+
+    <div class="float-card top-left">
+      <div class="float-icon" style="background:#FFF0ED;">🎨</div>
+      <div>
+        <div style="font-size:0.65rem;color:#aaa;text-transform:uppercase;letter-spacing:0.06em;">Status</div>
+        <div style="font-size:0.8rem;font-weight:500;">Design in progress</div>
+      </div>
+    </div>
+
+    <div class="float-card bottom-right">
+      <div class="count-badge">247</div>
+      <div style="font-size:0.72rem;color:#999;margin-top:2px;">on the waitlist</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label">What we do</p>
+  <h2 class="section-title">Everything your brand needs to be seen.</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:#FFF0ED;">🪄</div>
+      <h3>Logo Design</h3>
+      <p>A mark that lives rent-free in people's minds. We craft identities that feel inevitable — not generic.</p>
+      <div class="tag-list">
+        <span class="tag">Primary Logo</span>
+        <span class="tag">Wordmark</span>
+        <span class="tag">Brand Kit</span>
+        <span class="tag">Favicon</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="background:#F5FBEA;">📣</div>
+      <h3>Flyer Design</h3>
+      <p>Eye-catching print and digital flyers that demand attention — for events, promos, launches, and more.</p>
+      <div class="tag-list">
+        <span class="tag">Event Flyers</span>
+        <span class="tag">Promo Sheets</span>
+        <span class="tag">A4 / A5</span>
+        <span class="tag">Print-ready</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="background:#EEFCF8;">📱</div>
+      <h3>Social Media Posts</h3>
+      <p>Scroll-stopping content designed for Instagram, Facebook, LinkedIn, TikTok, and everywhere your audience lives.</p>
+      <div class="tag-list">
+        <span class="tag">Posts</span>
+        <span class="tag">Stories</span>
+        <span class="tag">Reels Covers</span>
+        <span class="tag">Banners</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <p class="section-label">The process</p>
+    <h2 class="section-title">Simple. Fast. Exceptional.</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>You brief us</h4>
+        <p>Tell us about your brand, goals, and vibe. A quick form — no meetings needed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>We craft concepts</h4>
+        <p>Our designers get to work and deliver initial concepts within 48 hours.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>You review</h4>
+        <p>Pick a direction and request revisions — we iterate until it's perfect.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Download & shine</h4>
+        <p>Receive all files in every format you need. Print, web, social — all covered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof">
+  <div class="stats-grid">
+    <div class="stat-box accent">
+      <div class="num">48h</div>
+      <div class="label">Average delivery</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">∞</div>
+      <div class="label">Revisions included</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">3+</div>
+      <div class="label">Concepts per project</div>
+    </div>
+    <div class="stat-box" style="background:var(--cream);">
+      <div class="num">100%</div>
+      <div class="label">Satisfaction guarantee</div>
+    </div>
+  </div>
+
+  <div class="proof-text">
+    <p class="section-label">Why Star Light</p>
+    <h2 class="section-title">Design without the agency price tag.</h2>
+    <p>We believe great design shouldn't cost a fortune. Star Light brings agency-quality creativity to small businesses, creators, and entrepreneurs — at a price that makes sense.</p>
+    <p style="margin-top:0.75rem;">Every project is handled by a real human designer who cares about your brand as much as you do.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="waitlist">
+  <h2>Be first. Get early access.</h2>
+  <p>Join the waitlist and get exclusive launch pricing — yours to keep forever.</p>
+
+  <div class="final-form" id="final-form">
+    <input type="email" id="final-email" placeholder="your@email.com" />
+    <button onclick="joinWaitlist('final')">Secure My Spot →</button>
+  </div>
+  <div class="final-success" id="final-success">
+    ✅ You're in! We'll reach out before we go live.
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Star Light</span>. All rights reserved. Built with ♥ for brands that dare.</p>
+</footer>
+
+<script>
+  const waitlistEmails = [];
+
+  function joinWaitlist(source) {
+    const emailId = source === 'hero' ? 'hero-email' : 'final-email';
+    const formId = source === 'hero' ? 'hero-form' : 'final-form';
+    const successId = source === 'hero' ? 'hero-success' : 'final-success';
+
+    const email = document.getElementById(emailId).value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById(emailId).style.outline = '2px solid #FF5C3A';
+      setTimeout(() => document.getElementById(emailId).style.outline = '', 1500);
+      return;
+    }
+
+    waitlistEmails.push(email);
+    document.getElementById(formId).style.display = 'none';
+    document.getElementById(successId).style.display = 'block';
+
+    // Update float badge count
+    const badge = document.querySelector('.count-badge');
+    if (badge) {
+      const cur = parseInt(badge.textContent);
+      badge.textContent = cur + 1;
+    }
+  }
+
+  // Keyboard enter to submit
+  document.getElementById('hero-email').addEventListener('keydown', e => {
+    if (e.key === 'Enter') joinWaitlist('hero');
+  });
+  document.getElementById('final-email').addEventListener('keydown', e => {
+    if (e.key === 'Enter') joinWaitlist('final');
+  });
+
+  // Scroll fade-in for service cards
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = (i * 0.1) + 's';
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .step, .stat-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Polyfill visible class
+  const style = document.createElement('style');
+  style.textContent = '.visible { opacity: 1 !important; transform: translateY(0) !important; }';
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
